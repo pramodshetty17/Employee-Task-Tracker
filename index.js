@@ -1,64 +1,119 @@
-const text=document.getElementById("mytext");
 
-const btn=document.getElementById("btn");
-const taskList=document.getElementById("task");
-const status=document.getElementById("status");
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+renderTable();
 
-text.addEventListener("input", function()
+function createTask()
 {
-    if(text.value.trim()==="")
-    {
-        btn.disabled=true;
-    }
-    else
-    {
-        btn.disabled=false;
-    }
-});
+    let task={
 
-btn.addEventListener("click", function()
+        taskName: document.getElementById("taskname").value,
+        descrption: document.getElementById("description").value,
+        status: document.getElementById("status").value,
+        startDate: document.getElementById("start-date").value,
+        endDate: document.getElementById("end-date").value
+
+    }
+
+    if(!task.taskName || !task.startDate)
+    {
+        alert("Pls Fille required field")
+        return
+    }
+
+     tasks.push(task);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTable();
+  clearForm();
+  closeModal()
+}
+
+
+function renderTable()
 {
-   const task=text.value.trim();
-   
+    let table=document.getElementById("taskTable");
+    
+    table.innerHTML=`
+    <tr>
+    <th>Task Name</th>
+     <th>Description</th>
+      <th>Start Date</th>
+       <th>Status</th>
+        <th>End date</th>
+         <th></th>
+    </tr>`
+    
 
-   if(task==="")
-    return;
+    tasks.forEach((task,index)=>
+    
+    {
+        table.innerHTML+=`
+        <tr>
+       <td>
+  <a href="taskDetails.html?index=${index}">
+    ${task.taskName}
+  </a>
+</td>
+        <td>${task.descrption}</td>
+        <td>${task.startDate}</td>
+        <td>
+          <select onchange="updateStatus(${index}, this.value)">
+            <option value="Not Started" ${task.status === "Not Started" ? "selected" : ""}>Not Started</option>
+            <option value="In Progress" ${task.status === "In Progress" ? "selected" : ""}>In Progress</option>
+            <option value="Completed" ${task.status === "Completed" ? "selected" : ""}>Completed</option>
+          </select>
+        </td>
+        
+        <td>
+          ${task.status === "Completed" ? task.endDate : "-"}
+        </td>
+       
+        <td>
+    
+       <button onclick="deleteTask(${index})">Delete</button>
+       </td>
+        </tr> 
+        `;
 
-   const li=document.createElement("li");
-   li.innerText=task;
+    });
+        
+    }
+    function deleteTask(index) {
+     tasks.splice(index, 1);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTable();
+}
 
-   const taskStatus=status.value;
-   const statuSpan=document.createElement("span");
+    function clearForm() {
+  document.getElementById("taskname").value = "";
+  document.getElementById("description").value = "";
+  document.getElementById("start-date").value = "";
+  document.getElementById("end-date").value = "";
+}
 
-   if(taskStatus==="not-started")
-   {
-     statuSpan.innerText="Not Yet Started";
-     statuSpan.classList.add("not-started");
-   }
-   else if(taskStatus==="in-progress")
-   {
-    statuSpan.innerText="It is Process";
-    statuSpan.classList.add("in-progress");
-   }
-   else
-   {
-    statuSpan.innerText="Completed";
-    statuSpan.classList.add("complete");
-   }
+function updateStatus(index, newStatus) {
+  tasks[index].status = newStatus;
 
   
+  if (newStatus === "Completed") {
+    let today = new Date().toISOString().split("T")[0];
+    tasks[index].endDate = today;
+  } else {
+    tasks[index].endDate = "";
+  }
 
-   const delbtn=document.createElement("button");
-   delbtn.innerText="🗑️";
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTable();
+}
 
-   delbtn.addEventListener("click", function()
+
+function openModal()
+
 {
-    li.remove();
-});
-li.appendChild(statuSpan);
-li.appendChild(delbtn);
+    document.getElementById("taskModal").style.display="block";
 
+}
 
-taskList.appendChild(li);
-
-});
+function closeModal()
+{
+    document.getElementById("taskModal").style.display="none";
+}

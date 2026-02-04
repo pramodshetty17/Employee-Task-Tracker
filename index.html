@@ -3,24 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Task Tracker</title>
+    <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="container">
-    <h2 id="head">Employees Task Tracker</h2>
 
-    <input type="text" id="mytext" minlength="1" maxlength="50"  >
-    <button  id="btn" disabled>Create</button>
-    <br><br>
+    <h2>Pramod Shetty Task Tracker</h1>
+    <div id="taskModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <h3>Create Task</h3>
+
+    <label>Task Name</label>
+    <input type="text" id="taskname">
+
+    <label>Description</label>
+    <input type="text" id="description">
+
+    <label>Status</label>
     <select id="status">
-        <option value="not-started">Not Yet Started</option>
-        <option value="in-progress">It is in Progress</option>
-        <option value="complete">Completed</option>
+      <option value="Not Started">Not Started</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
     </select>
-    <ul id="task"></ul>
- 
+
+    <label>Start Date</label>
+    <input type="date" id="start-date">
+
+    <label>End Date</label>
+    <input type="date" id="end-date">
+
+    <button id="saveBtn" onclick="createTask()">Save Task</button>
+  </div>
 </div>
+
+
+
+
+
+
+    <table id="taskTable" border="1">
+
+        <tr>
+         <th>Task Name</th>
+         <th>Description</th>
+         <th>Start Date</th>
+         <th>Status</th>
+         <th>Complete</th>
+         <th>Action</th>
+        </tr>
+    </table>
+    <br><br>
+    <button id="openModalBtn" onclick="openModal()">Create Task</button>
+
     <script src="index.js"></script>
 </body>
 </html>
